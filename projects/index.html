@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>יוסי שמר · שלושה מוצרים מהאפיון ועד המסך</title>
+<meta name="description" content="שלושה מוצרים שבניתי עם AI: פלטפורמת היכרויות נגישה ומלווה, מערכת שיבוץ משמרות למסגרת מגורים ואתר קהילה סגור לבוגרי תוכנית קריירה. מסכים עדכניים, התאמות ונקודות חוזק.">
+<link rel="canonical" href="https://yosishe.github.io/projects/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="יוסי שמר · שלושה מוצרים מהאפיון ועד המסך">
+<meta property="og:description" content="פלטפורמת היכרויות נגישה, מערכת שיבוץ משמרות ואתר קהילה סגור: מה כל אחד פותר, איך הוא מותאם ואיפה הוא עומד.">
+<meta property="og:url" content="https://yosishe.github.io/projects/">
+<meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2318201D'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial Narrow,Arial,sans-serif' font-weight='800' font-size='32' fill='%23F2F4F3'%3EYS%3C/text%3E%3Crect x='10' y='50' width='44' height='3' fill='%232343C9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* DIRECTION LOCK (inherits the main site)
+   Reference : engineering spec sheet / release log. Status chips, dates, blue-pencil notes.
+   Color     : cool paper, graphite ink, blue-pencil cobalt for links and rules only.
+   Type      : IBM Plex Sans Hebrew for headings and reading, Plex Mono for dates and status.
+   Layout    : one long RTL sheet, sticky index on desktop, screens in galleries under each case. */
+:root{
+  --paper:#F2F4F3; --sheet:#FBFCFB; --ink:#18201D; --ink-2:#4A5550; --rule:#D5DBD8; --tint:#ECEFEE;
+  --pencil:#2343C9; --pencil-soft:#E4E9FB;
+  --live:#1E7A4C; --live-bg:#DDF1E5; --scoped:#8A5A00; --scoped-bg:#F7EBCF; --done:#3D4A6B; --done-bg:#E3E7F1;
+  --f-body:"IBM Plex Sans Hebrew","IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --paper:#0F1412; --sheet:#151B18; --ink:#E6ECE9; --ink-2:#A3AFA9; --rule:#2A332F; --tint:#1B2320;
+  --pencil:#8EA4FF; --pencil-soft:#1E2747;
+  --live:#7AD9A4; --live-bg:#163324; --scoped:#F0C66B; --scoped-bg:#3A2D10; --done:#B8C3E6; --done-bg:#222A40;
+  color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--f-body);
+  padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:32px 48px;-webkit-font-smoothing:antialiased}
+a{color:var(--pencil);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--pencil);outline-offset:2px;border-radius:2px}
+.skip-link{position:absolute;top:8px;inset-inline-start:16px;z-index:1;padding:8px 14px;background:var(--sheet);transform:translateY(calc(-100% - 12px))}
+.skip-link:focus{transform:none}
+p{margin:0}
+h1,h2,h3,h4{margin:0}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.sheet{max-width:1160px;margin:0 auto;background:var(--sheet);border-radius:6px;
+  box-shadow:0 1px 2px rgb(0 0 0 / .05),0 8px 28px rgb(0 0 0 / .06);padding:clamp(20px,4vw,52px)}
+
+header.top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 48px;align-items:end;
+  padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.kicker{font:500 .78rem/1.3 var(--f-mono);letter-spacing:.06em;color:var(--ink-2);margin:0 0 12px}
+h1{font:700 clamp(2rem,4.6vw,3.1rem)/1.1 var(--f-body);letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.thesis{font-size:1.15rem;line-height:1.55;max-width:46ch;text-wrap:pretty}
+.meta{font-size:.92rem;color:var(--ink-2);display:grid;gap:8px;justify-self:end;text-align:end}
+.meta strong{color:var(--ink);font-weight:600}
+.note{background:var(--pencil-soft);border-radius:4px;padding:12px 14px;font-size:.9rem;line-height:1.55;max-width:44ch}
+
+.body{display:grid;grid-template-columns:168px minmax(0,1fr);gap:40px 56px;padding-top:36px}
+nav.index{position:sticky;top:24px;align-self:start;display:grid;gap:8px;font:500 .85rem/1.4 var(--f-body)}
+nav.index a{color:var(--ink-2);text-decoration:none;padding-inline-start:12px;border-inline-start:2px solid var(--rule)}
+nav.index a:hover,nav.index a[aria-current="true"]{color:var(--ink);border-color:var(--pencil)}
+nav.index .back{margin-top:12px;font:500 .78rem/1.4 var(--f-mono)}
+.content{display:grid;gap:72px;min-width:0}
+
+.case{display:grid;gap:22px;min-width:0}
+.case-head{display:grid;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.num{font:500 .78rem/1 var(--f-mono);color:var(--ink-2);letter-spacing:.08em}
+.case-head h2{font:700 clamp(1.5rem,2.8vw,2rem)/1.15 var(--f-body);text-wrap:balance}
+.case-head .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.who{color:var(--ink-2);font-size:.92rem}
+.lede{font-size:1.08rem;line-height:1.65;max-width:68ch;text-wrap:pretty}
+
+.chip{display:inline-block;font:500 .74rem/1 var(--f-body);padding:6px 9px;border-radius:3px;white-space:nowrap}
+.chip.live{color:var(--live);background:var(--live-bg)}
+.chip.scoped{color:var(--scoped);background:var(--scoped-bg)}
+.chip.done{color:var(--done);background:var(--done-bg)}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+h3{font:700 1.05rem/1.3 var(--f-body);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+ul.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.steps li{position:relative;padding-inline-start:22px;font-size:.97rem;line-height:1.6}
+ul.steps li::before{content:"";position:absolute;inset-inline-start:2px;top:.78em;width:11px;height:2px;background:var(--pencil)}
+ul.steps li b{font-weight:600}
+.strong{display:grid;gap:10px}
+.strong .k{border-inline-start:3px solid var(--pencil);padding:4px 14px 4px 0;font-size:.97rem;line-height:1.6}
+.strong .k b{display:block;font-weight:600}
+.stand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;background:var(--paper);border-radius:4px;padding:14px 16px;font-size:.95rem;line-height:1.6}
+.stand .k{font:500 .78rem/1.6 var(--f-mono);color:var(--ink-2);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.92rem}
+
+/* galleries */
+.gallery{display:grid;gap:16px;margin:0}
+.gallery.phones{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.gallery.wide{grid-template-columns:minmax(0,1fr)}
+.gallery.half{grid-template-columns:repeat(2,minmax(0,1fr))}
+figure{margin:0;display:grid;gap:8px;align-content:start}
+figure a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--rule);background:var(--tint)}
+.phones figure a{border-radius:14px}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:.85rem;line-height:1.5;color:var(--ink-2)}
+figcaption b{color:var(--ink);font-weight:600}
+.gal-note{font:500 .78rem/1.5 var(--f-mono);color:var(--ink-2)}
+
+footer{max-width:1160px;margin:20px auto 0;font-size:.85rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+@media (max-width:900px){
+  header.top{grid-template-columns:1fr}
+  .meta{justify-self:start;text-align:start}
+  .body{grid-template-columns:1fr}
+  nav.index{position:static;display:flex;flex-wrap:wrap;gap:8px 16px}
+  .cols{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .gallery.half{grid-template-columns:1fr}
+  .gallery.phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stand{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">דילוג לתוכן</a>
+<div class="sheet">
+  <header class="top">
+    <div>
+      <p class="kicker">תיק עבודות · עודכן 12 בדצמבר 2026</p>
+      <h1>שלושה מוצרים, מהאפיון ועד המסך</h1>
+      <p class="thesis">כל אחד מהם התחיל בשאלה מי ישתמש בו ומה עלול להשתבש עבורו, ולאורך הדרך חזרתי לשאלה הזאת. כאן תמצאו את המסכים העדכניים, את ההתאמות שעשיתי לכל קהל ואת מצבו של כל פרויקט היום.</p>
+    </div>
+    <div class="meta">
+      <span><strong>יוסי שמר</strong> · באר שבע</span>
+      <span><a href="https://yosishe.github.io/">לאתר הראשי (באנגלית)</a></span>
+      <p class="note">כל המסכים בעמוד הזה מציגים נתוני הדגמה בדויים. אין בהם שמות, תמונות או פרטים של דיירים, עובדים או חברי קהילה אמיתיים.</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="index" aria-label="פרויקטים">
+      <a href="#nitzan">ניצן ביחד</a>
+      <a href="#shifts">שיבוץ משמרות</a>
+      <a href="#career">יוצאים לקריירה</a>
+      <a class="back" href="https://yosishe.github.io/">→ <span class="ltr">yosishe.github.io</span></a>
+    </nav>
+
+    <main id="main-content" class="content" tabindex="-1">
+
+      <!-- 01 NITZAN -->
+      <article class="case" id="nitzan" aria-labelledby="h-nitzan">
+        <div class="case-head">
+          <span class="num">01</span>
+          <h2 id="h-nitzan">ניצן ביחד: אפליקציית היכרויות סגורה ומלווה לאנשים עם מוגבלות שכלית</h2>
+          <div class="row"><span class="chip scoped">בבנייה</span><span class="who">פרויקט בתוכנית From Prompt to Production · נבנה על Base44 · נובמבר–דצמבר 2026</span></div>
+        </div>
+        <p class="lede">אפליקציות היכרויות רגילות נבנו בשביל מהירות: מחליקים ימינה ושמאלה, נדחים בלי הסבר ושולחים תמונות. בשביל מבוגרים עם מוגבלות שכלית שגרים ברשת דיור של עמותה, זה מסוכן. ניצן ביחד היא מרחב סגור: רק מי שאיש הצוות צירף נכנס אליה, הקצב איטי, והבטיחות מובנית בכל מסך. לצוות יש פיקוח, אבל הוא לא קורא את השיחות הפרטיות.</p>
+
+        <div class="cols">
+          <section aria-labelledby="h-nz-fit">
+            <h3 id="h-nz-fit">איך היא מותאמת</h3>
+            <ul class="steps">
+              <li><b>בלי החלקות ובלי "לא".</b> רואים פרופיל אחד בכל פעם ומביעים עניין בעדינות, בלחיצה על "להכיר את...". אף אחד לא מקבל דחייה גלויה: מי שלא רוצה פשוט לא עונה.</li>
+              <li><b>שיחה בטקסט בלבד.</b> אי אפשר לשלוח תמונות או מספרי טלפון בתוך השיחה. מחליפים מספרים רק אם שני הצדדים מסכימים.</li>
+              <li><b>שעות שקט.</b> אחרי 22:00 אי אפשר לשלוח הודעות. רבע שעה לפני כן מופיעה התראה, והשיחה נפתחת שוב ב־07:00.</li>
+              <li><b>מעט מילים וכפתורים גדולים.</b> הממשק כולו בעברית, ויש בו אפשרות הקראה בקול והכתבה. אזורי לחיצה קטנים הוגדלו ל־44 פיקסלים.</li>
+              <li><b>"משהו לא בסדר" בכל שיחה.</b> בכל שיחה יש כפתור שעוצר אותה ומספר לצוות. בוחרים סיבה מתוך רשימה, בלי צורך להקליד.</li>
+              <li><b>עזרה לפתוח שיחה.</b> מי שלא יודע איך להתחיל מקבל הצעות לפתיחה שמבוססות על מה שכתוב בפרופיל של הצד השני.</li>
+              <li><b>חוזה בטיחות קצר.</b> חמישה חוקים שעוברים עליהם יחד עם איש הצוות לפני שמתחילים להכיר אנשים, למשל "אני מבטיח לדבר בכבוד ולקבל 'לא'".</li>
+            </ul>
+          </section>
+          <section aria-labelledby="h-nz-strong">
+            <h3 id="h-nz-strong">הנקודות החזקות</h3>
+            <div class="strong">
+              <p class="k"><b>פרטיות שמתוכננת מראש.</b> רק איש צוות יכול לפתוח חשבון. את הפרופיל כותבים יחד עם איש הצוות, ואחר כך הוא נעול, כך שכל שינוי צריך אישור. כשהודעה נחסמת בגלל שפה פוגענית, הצוות מקבל התראה. את השיחות עצמן הצוות לא קורא.</p>
+              <p class="k"><b>כללי הבטיחות נולדו ממקרה אמיתי.</b> האיסור על תמונות בשיחה מגיע מאירוע שהארגון סיפר עליו בשלב האפיון, ולא מרשימת תכונות כללית.</p>
+              <p class="k"><b>תהליך שאפשר לעקוב אחריו.</b> הוא התחיל במסמך דרישות (גרסה 4, 6 בנובמבר) ובמסמכי ארכיטקטורה. אחריהם היו סבב משוב ועיצוב מחדש, ניתוח מצבים של כל תהליך באפליקציה (21 בעיות שזוהו ואומתו) ובדיקה של האפליקציה מול מסמך הדרישות בידי שישה סוכני AI במקביל. התיקונים נכנסו ב־32 קומיטים ב־7 בדצמבר.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="stand" role="group" aria-label="איפה זה עומד">
+          <span class="k">איפה זה עומד</span>
+          <p>האפליקציה בבנייה. העיצוב המעודכן שמוצג כאן נמצא בענף פיתוח מ־8 בדצמבר, ועוד לא מוזג לגרסה הראשית. עדיין לא נבדקה עם דיירים, ושאלת ההסכמה של אפוטרופוסים עדיין פתוחה מול הארגון.</p>
+        </div>
+
+        <section aria-labelledby="h-nz-screens">
+          <h3 id="h-nz-screens">מסכים עדכניים</h3>
+          <div class="gallery phones">
+            <figure><a href="img/nz-contract.webp" target="_blank" rel="noopener"><img src="img/nz-contract.webp" width="520" height="1125" loading="lazy" alt="מסך חוזה הבטיחות: חוק 1 מתוך 5, 'את מבטיחה לדבר בכבוד ולקבל לא?', עם כפתור כן, אני מבטיחה"></a><figcaption><b>חוזה בטיחות.</b> חוק אחד בכל מסך, ובניסוח שמתאים למגדר.</figcaption></figure>
+            <figure><a href="img/nz-deck.webp" target="_blank" rel="noopener"><img src="img/nz-deck.webp" width="520" height="1125" loading="lazy" alt="כרטיס פרופיל אחד עם תמונה, שם, גיל, עיר ו'קצת עליי', ומעליו הודעה שדן רוצה לשלוח הודעה"></a><figcaption><b>פרופיל אחד בכל פעם.</b> מי שהתעניין בך מסומן בעדינות, ואין כפתור דחייה.</figcaption></figure>
+            <figure><a href="img/nz-openers.webp" target="_blank" rel="noopener"><img src="img/nz-openers.webp" width="520" height="1125" loading="lazy" alt="שיחה ריקה עם שלוש הצעות לפתיחת שיחה ומיקרופון להכתבה"></a><figcaption><b>הצעות לפתיחת שיחה</b> והכתבה בקול.</figcaption></figure>
+            <figure><a href="img/nz-report.webp" target="_blank" rel="noopener"><img src="img/nz-report.webp" width="520" height="1125" loading="lazy" alt="חלון 'מה קרה?' עם ארבע סיבות לבחירה וכפתור לעצור את השיחה ולספר לצוות"></a><figcaption><b>"משהו לא בסדר".</b> כתוב במפורש שאף אחד לא קורא את ההודעות בלי סיבה.</figcaption></figure>
+            <figure><a href="img/nz-quiet.webp" target="_blank" rel="noopener"><img src="img/nz-quiet.webp" width="520" height="1125" loading="lazy" alt="מסך הבית בשעת שקט: אפשר לכתוב שוב ב־07:00, התאמות חדשות והודעה אחרונה"></a><figcaption><b>שעות שקט</b> במסך הבית.</figcaption></figure>
+            <figure><a href="img/nz-staff.webp" target="_blank" rel="noopener"><img src="img/nz-staff.webp" width="520" height="1125" loading="lazy" alt="לוח איש הצוות: מספר הדיירים המשויכים, פרופילים פעילים, מושהים, חסרי תמונה והתראות פתוחות"></a><figcaption><b>לוח איש הצוות.</b> רואים רק את הדיירים שמשויכים אליו.</figcaption></figure>
+          </div>
+          <p class="gal-note">צילומים מ־7 בדצמבר 2026 · נתוני הדגמה ותמונות מאגר</p>
+        </section>
+      </article>
+
+      <!-- 02 SHIFTS -->
+      <article class="case" id="shifts" aria-labelledby="h-shifts">
+        <div class="case-head">
+          <span class="num">02</span>
+          <h2 id="h-shifts">מערכת שיבוץ משמרות למסגרת מגורים עם שני בתים</h2>
+          <div class="row"><span class="chip scoped">באוויר, לפני שימוש אמיתי</span><span class="who">שני בתים שחולקים צוות אחד · אפיון ובנייה בדצמבר 2026</span></div>
+        </div>
+        <p class="lede">בכל חודש עשרות אנשי צוות שלחו לרכזת אחת את הזמינות שלהם בוואטסאפ, חלקם בהודעות קוליות. את כל החוקים היא החזיקה בראש ובנתה את הסידור ידנית. ניסיון לנהל את זה בגוגל שיטס וניסיון לתת ל־AI לבנות את הסידור נכשלו שניהם, כי היו יותר מדי חוקים. בניתי מנוע שיבוץ שמכבד את החוקים, מציג בגלוי כל משמרת שנשארה חסרה ומשאיר לרכזת את ההחלטות.</p>
+
+        <div class="cols">
+          <section aria-labelledby="h-sh-how">
+            <h3 id="h-sh-how">איך זה עובד</h3>
+            <ul class="steps">
+              <li><b>חוקים קשיחים שהמנוע לא שובר.</b> בין השאר: לא יותר מ־12 שעות ברצף. לא בוקר וערב באותו יום חול, ולא ערב שממשיך ישר ללילה. אף פעם לא משבצים נגד "לא יכול/ה" או נגד חופשה שאושרה, ומתנדבים לא עובדים בלילות. הרכזת יכולה לשבץ ידנית מעבר לחוק, אבל רק עם אזהרה וסיבה כתובה.</li>
+              <li><b>סדר עדיפויות שהרכזת עורכת.</b> מעל הכול: לא להשאיר מקומות ריקים, אחראי משמרת בכל משמרת ועומס שבועי סביר. כשאין אחראי משמרת פנוי, מדריך רגיל ממלא את המקום ומופיעה התראה אדומה. אחר כך באות העדפות, עבודה בבית הקבוע והוגנות.</li>
+              <li><b>אין משמרת חסרה בשקט.</b> כשאין מספיק אנשים, המנוע מוותר לפי סדר קבוע מראש: קודם על תגבור, אחר כך על העדפות. משמרת שבכל זאת לא התמלאה מסומנת בבירור כחסרה, ובכל חסר מוצגים מועמדים מדורגים עם הסיבה לדירוג.</li>
+              <li><b>הרכזת מחליטה.</b> המערכת מציעה לרכזת להאריך משמרת של מדריך שסימן שהוא מוכן לכך, והרכזת מאשרת כל הצעה בנפרד. כל חריגה מחייבת סיבה ונרשמת, ואפשר לחזור לגרסה קודמת.</li>
+              <li><b>אפליקציה לעובדים בטלפון.</b> העובדים רואים את המשמרות שלהם ומי עובד איתם, מגישים אילוצים (יכול, מעדיף, אופציה ב׳ או לא יכול) ומבקשים החלפות. אפשר גם להירשם ליומן האישי.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="h-sh-strong">
+            <h3 id="h-sh-strong">הנקודות החזקות</h3>
+            <div class="strong">
+              <p class="k"><b>האפיון התחיל מהשטח.</b> ב־3 בדצמבר היו שתי פגישות מיפוי מוקלטות עם הרכזת, ולמחרת נכתב מסמך דרישות 1.0. אחריו ניסחתי 30 שאלות, סיננתי אותן מול ההקלטות ושלחתי לה מסמך סיכום לאישור עם 15 השאלות שנשארו פתוחות. ב־6 בדצמבר היא דירגה 19 עדיפויות ואישרה 37 מתוך 44 כללים, ועל 7 כתבה תיקון. למשל: הלילה הוא 22:00–08:30 (ובליל שישי עד 10:00 בשבת), החפיפה בין בוקר לערב היא שעה וחצי, והמערכת משבצת גם סופי שבוע לפי הסבב.</p>
+              <p class="k"><b>החלטות שאפשר להסביר.</b> המנוע עובד לפי כללים קבועים ולא מנחש. כל משמרת חסרה גלויה, וכל חריגה מתועדת עם הסיבה שלה.</p>
+              <p class="k"><b>בדיקות ואבטחה.</b> יש 2,192 בדיקות אוטומטיות ועוד 78 בדיקות אבטחה (נכון ל־12 בדצמבר). הכניסה דורשת סיסמה וקוד חד־פעמי, ויש יומן פעולות. שני מודלים נפרדים עברו על הקוד. מודל שלישי בדק כל טענה שלהם מול הקוד, שחזר בבדיקה את מה שאפשר היה להריץ ודחה 5 מתוך 51.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="stand" role="group" aria-label="איפה זה עומד">
+          <span class="k">איפה זה עומד</span>
+          <p>המערכת באוויר, כרגע עם נתונים בדויים, ועדיין לא בשימוש עם הצוות האמיתי. העיצוב עודכן ב־11–12 בדצמבר. היא בנויה ב־<span class="ltr">Next.js</span>, ‏<span class="ltr">TypeScript</span> ו־<span class="ltr">Postgres</span>, ורצה על <span class="ltr">Vercel</span>.</p>
+        </div>
+      </article>
+
+      <!-- 03 OUT FOR CAREER -->
+      <article class="case" id="career" aria-labelledby="h-career">
+        <div class="case-head">
+          <span class="num">03</span>
+          <h2 id="h-career">יוצאים לקריירה: אתר סגור לקהילת בוגרים</h2>
+          <div class="row"><span class="chip live">באוויר</span><span class="who">בהתנדבות · עבור רשת הקריירה של יוצאים לשינוי · 2026 · בעבר נקרא "יוצאים להייטק"</span></div>
+        </div>
+        <p class="lede">זו קהילה פרטית של בוגרי תוכנית קריירה. החברים בה יצאו מהעולם החרדי ועוזרים זה לזה להשתלב בעולם הטכנולוגיה. בתוכנית המקורית היה מתוכנן בוט חונכות. לפני שהמשכנו, ניתחתי את סקר הצרכים שמובילי הקהילה העבירו לבוגרים, והתשובות שינו את המוצר.</p>
+
+        <div class="cols">
+          <section aria-labelledby="h-yz-what">
+            <h3 id="h-yz-what">מהסקר ועד האתר</h3>
+            <ul class="steps">
+              <li><b>סקר צרכים, יוני 2026.</b> ענו 19 בוגרים מתוך כ־70 (בלי התשובה שלי). הצרכים שעלו: הרצאות (16), מפגשים (16), נטוורקינג (14), עזרה בחיפוש עבודה (12), פרויקטים משותפים (6). קבלת חונכות קיבלה רק 3.</li>
+              <li><b>החלטה, 3 באוגוסט.</b> הקהילה כבר הסתייגה מבוט החונכות, והסקר הראה למה: זה הצורך הכי פחות מבוקש (3 מתוך 19). ויתרתי עליו. בספטמבר בניתי במקומו אתר קהילה סביב מה שכן ביקשו: מפגשים, הרצאות, נטוורקינג ועזרה בעבודה.</li>
+              <li><b>מה יש באתר.</b> מפגשי קהילה, מדריך חברים, פרויקטים משותפים, חיבור לחברות (בקשת היכרות פרטית, רק בהסכמה), משרות (הפניות נבדקות לפני שהן נשלחות), עזרה מהקהילה ומאגר מידע. יש גם עדכונים, ייצוא של המידע האישי ומחיקת חשבון.</li>
+              <li><b>כניסה בסינון.</b> נכנסים עם חשבון גוגל, אבל רק מרשימה שמנהל אישר. בכל פעולה מוגנת המערכת בודקת שוב שהמשתמש עדיין חבר.</li>
+            </ul>
+          </section>
+          <section aria-labelledby="h-yz-strong">
+            <h3 id="h-yz-strong">הנקודות החזקות</h3>
+            <div class="strong">
+              <p class="k"><b>החלטות לפי נתונים, גם כשהם הפילו רעיון שלי.</b> הסקר הראה במספרים למה רעיון הבוט שלי לא החזיק, וויתרתי עליו.</p>
+              <p class="k"><b>פרטיות לפני כל דבר אחר.</b> כל חבר בוחר מי רואה כל שדה בפרופיל שלו, ופרטי קשר עוברים רק בהסכמה שאפשר לבטל. המיילים לא מזכירים את שם האתר, העמותה או הקהילה. אין באתר אנליטיקה, פרסומות או סקריפטים של צד שלישי, והמידע מאוחסן באירופה. תמונת הקהילה מטושטשת בעמודי הכניסה הציבוריים.</p>
+              <p class="k"><b>אבטחה שנבדקת ולא רק מוצהרת.</b> יש הרשאות ברמת שורה במסד הנתונים, ובדיקה שנכשלת אם לאחת מפעולות השרת או לאחד מנתיבי השרת אין בדיקת הרשאה (66 פעולות ו־17 נתיבים, נכון ל־21 בנובמבר). ב־5 בדצמבר עברו 997 בדיקות אוטומטיות ו־248 בדיקות דפדפן. סקירת קוד נפרדת (AI) ב־10 בדצמבר לא מצאה ממצאים חמורים.</p>
+            </div>
+          </section>
+        </div>
+
+        <div class="stand" role="group" aria-label="איפה זה עומד">
+          <span class="k">איפה זה עומד</span>
+          <p>האתר באוויר מספטמבר 2026 בכתובת <a class="ltr" href="https://outforcareer.com" target="_blank" rel="noopener">outforcareer.com</a>, והכניסה רק לחברים. כרגע משתמש בו צוות ליבה של מובילי הקהילה, לפני שהוא נפתח לכלל הבוגרים (היעד: 150 עד 200). העיצוב רוענן ב־12 בדצמבר. הוא בנוי ב־<span class="ltr">Next.js</span> ו־<span class="ltr">Postgres</span> ורץ על <span class="ltr">Vercel</span>.</p>
+        </div>
+
+        <section aria-labelledby="h-yz-screens">
+          <h3 id="h-yz-screens">מסכים</h3>
+          <div class="gallery half">
+            <figure><a href="img/yz-profile.webp" target="_blank" rel="noopener"><img src="img/yz-profile.webp" width="1280" height="1250" loading="lazy" alt="עריכת פרופיל: ליד כמעט כל שדה תפריט שקובע מי יכול לראות אותו"></a><figcaption><b>הפרופיל שלי.</b> ליד כמעט כל שדה יש תפריט שקובע מי יכול לראות אותו.</figcaption></figure>
+            <figure><a href="img/yz-members.webp" target="_blank" rel="noopener"><img src="img/yz-members.webp" width="1280" height="1100" loading="lazy" alt="מדריך החברים עם חיפוש לפי תחום, חברה ואזור"></a><figcaption><b>מדריך החברים</b>, עם חיפוש לפי תחום, חברה ואזור.</figcaption></figure>
+            <figure><a href="img/yz-projects.webp" target="_blank" rel="noopener"><img src="img/yz-projects.webp" width="1280" height="1100" loading="lazy" alt="עמוד פרויקטים משותפים עם סינון לפי תחום"></a><figcaption><b>פרויקטים משותפים</b> לצבירת ניסיון שאפשר להציג.</figcaption></figure>
+            <figure><a href="img/yz-jobs.webp" target="_blank" rel="noopener"><img src="img/yz-jobs.webp" width="1280" height="1100" loading="lazy" alt="חיבור למשרות: משרות שחברי הקהילה מכירים, עם סינון"></a><figcaption><b>חיבור למשרות</b> מתוך הקהילה.</figcaption></figure>
+          </div>
+          <p class="gal-note">צילומים מ־5 בדצמבר 2026, לפני ריענון העיצוב · חברים ונתונים להדגמה</p>
+        </section>
+      </article>
+
+    </main>
+  </div>
+</div>
+<footer>
+  <span>יוסי שמר · <a class="ltr" href="https://yosishe.github.io/">yosishe.github.io</a> · <a class="ltr" href="https://github.com/yosishe">github.com/yosishe</a></span>
+  <span>המספרים בעמוד מתייחסים לתאריכים שמופיעים לידם.</span>
+</footer>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav.index a[href^="#"]'));
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+    links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false')})}})},{rootMargin:'-30% 0px -60% 0px'});
+  links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t)});
+})();
+</script>
+</body>
+</html>
